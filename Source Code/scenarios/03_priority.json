@@ -1,0 +1,16 @@
+{
+  "name": "Two simultaneous interrupts (priority)",
+  "description": "Serial port (IRQ3) and keyboard (IRQ1) request at the same cycle. IRQ1 has higher priority and must be served first.",
+  "program": "../programs/demo.asm",
+  "mode": "minimal",
+  "events": [
+    {
+      "cycle": 32,
+      "irq": 3
+    },
+    {
+      "cycle": 32,
+      "irq": 1
+    }
+  ]
+}

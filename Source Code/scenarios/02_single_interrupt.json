@@ -1,0 +1,12 @@
+{
+  "name": "Single keyboard interrupt",
+  "description": "Keyboard (IRQ1) interrupts the main program once at cycle 32, in the middle of a JNZ instruction.",
+  "program": "../programs/demo.asm",
+  "mode": "minimal",
+  "events": [
+    {
+      "cycle": 32,
+      "irq": 1
+    }
+  ]
+}

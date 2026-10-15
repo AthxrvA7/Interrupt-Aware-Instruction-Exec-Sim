@@ -1,0 +1,7 @@
+{
+  "name": "No interrupts (baseline)",
+  "description": "Main program runs alone; no device raises an interrupt.",
+  "program": "../programs/demo.asm",
+  "mode": "minimal",
+  "events": []
+}

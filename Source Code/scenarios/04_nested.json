@@ -1,0 +1,16 @@
+{
+  "name": "Nested interrupts (pre-emption)",
+  "description": "Disk (IRQ5) starts a long ISR and re-enables interrupts. The timer (IRQ0) arrives during it and pre-empts it.",
+  "program": "../programs/demo.asm",
+  "mode": "minimal",
+  "events": [
+    {
+      "cycle": 20,
+      "irq": 5
+    },
+    {
+      "cycle": 30,
+      "irq": 0
+    }
+  ]
+}

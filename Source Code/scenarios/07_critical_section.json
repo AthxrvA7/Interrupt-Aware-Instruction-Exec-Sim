@@ -1,0 +1,12 @@
+{
+  "name": "Interrupts disabled (DI ... EI)",
+  "description": "Keyboard requests at cycle 6, inside a DI/EI critical section. It is accepted only after EI.",
+  "program": "../programs/critical_section.asm",
+  "mode": "minimal",
+  "events": [
+    {
+      "cycle": 6,
+      "irq": 1
+    }
+  ]
+}

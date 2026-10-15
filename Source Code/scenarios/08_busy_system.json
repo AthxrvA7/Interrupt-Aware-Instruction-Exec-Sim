@@ -1,0 +1,28 @@
+{
+  "name": "Busy system (all devices)",
+  "description": "Periodic timer every 100 cycles, keyboard, serial port and a disk transfer that gets pre-empted. Used for the timeline chart.",
+  "program": "../programs/demo.asm",
+  "mode": "full",
+  "events": [
+    {
+      "cycle": 45,
+      "irq": 1
+    },
+    {
+      "cycle": 47,
+      "irq": 3
+    },
+    {
+      "cycle": 70,
+      "irq": 5
+    }
+  ],
+  "periodic": [
+    {
+      "irq": 0,
+      "start": 10,
+      "period": 100
+    }
+  ],
+  "max_cycles": 5000
+}

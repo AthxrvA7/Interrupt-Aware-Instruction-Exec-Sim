@@ -1,0 +1,15 @@
+{
+  "name": "Masked interrupt line",
+  "description": "IRQ1 is masked in the Interrupt Mask Register, so the keyboard request is never passed to the CPU.",
+  "program": "../programs/demo.asm",
+  "mode": "minimal",
+  "masked": [
+    1
+  ],
+  "events": [
+    {
+      "cycle": 32,
+      "irq": 1
+    }
+  ]
+}

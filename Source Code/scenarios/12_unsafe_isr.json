@@ -1,0 +1,12 @@
+{
+  "name": "ISR that does not save registers",
+  "description": "The timer ISR overwrites R0 without saving it. Run in minimal mode (corrupts the sum) and in full mode (safe).",
+  "program": "../programs/unsafe_isr.asm",
+  "mode": "minimal",
+  "events": [
+    {
+      "cycle": 32,
+      "irq": 0
+    }
+  ]
+}

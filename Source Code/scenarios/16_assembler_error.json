@@ -1,0 +1,7 @@
+{
+  "name": "Assembler error (invalid)",
+  "description": "The source program jumps to a label that is never defined.",
+  "program": "../programs/bad_syntax.asm",
+  "mode": "minimal",
+  "events": []
+}

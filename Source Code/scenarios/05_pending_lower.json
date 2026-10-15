@@ -1,0 +1,16 @@
+{
+  "name": "Lower priority waits",
+  "description": "Serial port (IRQ3) requests while the timer ISR (IRQ0) is running with IE=0. It must wait until the timer ISR returns.",
+  "program": "../programs/demo.asm",
+  "mode": "minimal",
+  "events": [
+    {
+      "cycle": 20,
+      "irq": 0
+    },
+    {
+      "cycle": 24,
+      "irq": 3
+    }
+  ]
+}

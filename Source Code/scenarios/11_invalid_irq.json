@@ -1,0 +1,12 @@
+{
+  "name": "Non-existent IRQ line (invalid)",
+  "description": "A device claims to raise IRQ9, but the controller has only IRQ0-IRQ7. The scenario must be rejected.",
+  "program": "../programs/demo.asm",
+  "mode": "minimal",
+  "events": [
+    {
+      "cycle": 32,
+      "irq": 9
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Invalid opcode (invalid)",
+  "description": "The program jumps into a word that does not contain a valid instruction.",
+  "program": "../programs/faults.asm",
+  "entry": "start",
+  "mode": "minimal",
+  "events": []
+}

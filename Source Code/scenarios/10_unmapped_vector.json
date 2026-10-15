@@ -1,0 +1,12 @@
+{
+  "name": "Unmapped vector (invalid)",
+  "description": "IRQ6 is raised but IVT[6] holds no ISR address. The request must be ignored safely.",
+  "program": "../programs/demo.asm",
+  "mode": "minimal",
+  "events": [
+    {
+      "cycle": 32,
+      "irq": 6
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Normalise line endings so the repo works on Windows, macOS and Linux
+* text=auto
+
+# Source files: always LF in the repository
+*.py   text eol=lf
+*.asm  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.csv  text eol=lf
+*.txt  text eol=lf
+
+# Binary files: never touch
+*.png  binary
+*.docx binary
+*.pptx binary
+*.pdf  binary

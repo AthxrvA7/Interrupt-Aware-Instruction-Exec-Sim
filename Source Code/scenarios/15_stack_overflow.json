@@ -1,0 +1,8 @@
+{
+  "name": "Stack overflow (invalid)",
+  "description": "A routine calls itself forever until the 64-word stack is full.",
+  "program": "../programs/faults.asm",
+  "entry": "recurse",
+  "mode": "minimal",
+  "events": []
+}

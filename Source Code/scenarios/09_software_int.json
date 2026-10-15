@@ -1,0 +1,7 @@
+{
+  "name": "Software interrupt (INT 8)",
+  "description": "The program calls a service routine with INT 8. The routine squares R1 = 12.",
+  "program": "../programs/software_int.asm",
+  "mode": "minimal",
+  "events": []
+}

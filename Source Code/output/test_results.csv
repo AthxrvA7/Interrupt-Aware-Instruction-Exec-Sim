@@ -1,0 +1,19 @@
+id,title,type,input,expected,obtained,status
+TC01,No interrupts (baseline),valid,01_no_interrupts.json,"result=210, cycles=109, serviced=0","result=210, cycles=109, serviced=0",PASS
+TC02,"Single interrupt, minimal save",valid,02_single_interrupt.json,"latency=1, entry=8, body=9, exit=5, total=131, port2=[65], state restored","latency=1, entry=8, body=9, exit=5, total=131, port2=[65], state restored",PASS
+TC03,"Single interrupt, full save",valid,02_single_interrupt.json --mode full,"entry=24, exit=21, overhead=45, total=163, result=210","entry=24, exit=21, overhead=45, total=163, result=210",PASS
+TC04,Simultaneous requests: priority,valid,03_priority.json,"order=[IRQ1, IRQ3], IRQ3 latency=23","order=['IRQ1', 'IRQ3'], IRQ3 latency=23",PASS
+TC05,Nested interrupt (pre-emption),valid,04_nested.json,"completion=[IRQ0, IRQ5], nesting=2, IRQ0 latency=1, result=210","completion=['IRQ0', 'IRQ5'], nesting=2, IRQ0 latency=1, result=210",PASS
+TC06,Lower priority waits for ISR,valid,05_pending_lower.json,"IRQ3 latency=20, nesting=1","IRQ3 latency=20, nesting=1",PASS
+TC07,Masked line (IMR),valid,06_masked.json,"serviced=0, still pending=[1], cycles=109","serviced=0, still pending=[1], cycles=109",PASS
+TC08,Interrupts disabled (DI..EI),valid,07_critical_section.json,"IRQ1 latency=10, result=105","IRQ1 latency=10, result=105",PASS
+TC09,Software interrupt INT 8,valid,09_software_int.json,"result=144, serviced=[INT8]","result=144, serviced=['INT8']",PASS
+TC10,Unmapped IVT entry,invalid,10_unmapped_vector.json,"unmapped=1, result=210, cycles=113 (ignored safely)","unmapped=1, result=210, cycles=113",PASS
+TC11,Non-existent IRQ9,invalid,11_invalid_irq.json,scenario rejected: IRQ9 does not exist,"rejected: event {'cycle': 32, 'irq': 9}: IRQ9 does not exist (valid lines are 0-7)",PASS
+TC12,"ISR without register save, minimal",invalid,12_unsafe_isr.json,"result=190 (corrupted), integrity=FAIL detected","result=190, integrity=FAIL",PASS
+TC13,"Same unsafe ISR, full save",valid,12_unsafe_isr.json --mode full,"result=210, integrity=PASS","result=210, integrity=PASS",PASS
+TC14,Repeated request while pending,valid,13_burst_merge.json,"lost=1, rx_count=1","lost=1, rx_count=1",PASS
+TC15,Invalid opcode,invalid,14_invalid_opcode.json,CPU fault: invalid opcode 0xFF,stopped: invalid opcode 0xFF in word 0xFF000000 at address 0x040,PASS
+TC16,Stack overflow,invalid,15_stack_overflow.json,CPU fault: stack overflow after 64 words,stopped: stack overflow (SP would go below 0x1C0) (stack words used=64),PASS
+TC17,Undefined label in source,invalid,16_assembler_error.json,assembler error at line 4: undefined label 'finish',error: line 4: undefined label 'finish',PASS
+TC18,"Busy system, both modes",valid,08_busy_system.json,"result=210 in both modes, state restored","minimal: result=210, served=6, overhead=28.2%; full: result=210, served=10, overhead=64.9%",PASS

@@ -1,0 +1,20 @@
+{
+  "name": "Repeated request before service",
+  "description": "IRQ3 requests twice while still pending (CPU busy in the timer ISR). The PIC holds one bit per line, so the second request is lost.",
+  "program": "../programs/demo.asm",
+  "mode": "minimal",
+  "events": [
+    {
+      "cycle": 20,
+      "irq": 0
+    },
+    {
+      "cycle": 22,
+      "irq": 3
+    },
+    {
+      "cycle": 25,
+      "irq": 3
+    }
+  ]
+}
