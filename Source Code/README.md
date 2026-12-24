@@ -1,91 +1,68 @@
-# Interrupt-Aware Instruction Execution Simulator
+# Interrupt-Aware Instruction Execution Simulator: source
 
-*Computer Organization & Architecture course project*
+This folder holds the simulator itself. See the [main README](../README.md) for an overview, example output and findings.
 
-A software model of a small CPU that runs a program and accepts prioritized interrupts while it runs.
-On each interrupt it saves and restores the CPU state and looks up the handler in an interrupt vector table,
-and it measures the service overhead of every interrupt in clock cycles.
+## Run
 
-## Quick start
-
-Python 3.8 or newer is needed. The simulator itself uses only the standard library.
-The charts need matplotlib:
-
-```
-pip install -r requirements.txt
+```bash
+python main.py run scenarios/04_nested.json                  # full run
+python main.py run scenarios/02_single_interrupt.json --step # Enter = next step, r = registers, c = continue, q = quit
+python main.py test                                          # 18 test cases
+python -m unittest discover -s tests                         # 34 unit tests
 ```
 
-| What | Command |
+| Command | What it does |
 |---|---|
-| list the scenarios | `python main.py list` |
-| run one scenario | `python main.py run scenarios/04_nested.json` |
-| run it one step at a time (Enter = next, r = registers, c = continue) | `python main.py run scenarios/02_single_interrupt.json --step` |
-| override the context-save mode | `python main.py run scenarios/02_single_interrupt.json --mode full` |
-| save a timeline chart and CSV logs to `output/` | `python main.py run scenarios/08_busy_system.json --chart --csv` |
-| minimal vs full context save | `python main.py compare scenarios/08_busy_system.json --chart` |
-| overhead vs interrupt-rate experiment | `python main.py sweep --chart` |
-| formal test-case table (18 cases) | `python main.py test` |
-| unit tests (34 tests) | `python -m unittest discover -s tests -v` |
+| `python main.py list` | List the scenarios |
+| `python main.py run <scenario> --mode full` | Override the context-save mode |
+| `python main.py run <scenario> --chart --csv` | Save a timeline chart and CSV logs to `output/` |
+| `python main.py compare <scenario>` | Minimal versus full context save |
+| `python main.py sweep --chart` | Overhead versus interrupt-rate experiment |
 
-Add `--no-color` to any command if the terminal shows strange characters.
+Only the standard library is needed; `pip install -r requirements.txt` adds matplotlib for charts.
 
-## How it works
-
-```
- program.asm ──► Assembler ──► Memory [ IVT 0x000 | code 0x010 | ISRs 0x060 | data 0x180 | stack 0x1C0-0x1FF ]
-                                   ▲
- scenario.json ──► Interrupt Controller (8259A-style: IRR / IMR / ISR, IRQ0 = highest)
-   (device events)                 │ INTR
-                                   ▼
-           CPU: [check interrupt] → fetch → decode → execute → repeat
-                    │ yes: acknowledge → read IVT → push context → clear IE → jump to ISR
-                    ▼                                     ... ISR ... IRET → pop context → EOI
-           Cycle meter: main / ISR body / entry overhead / exit overhead
-                                   ▼
-              trace, interrupt log, overhead report, integrity check, charts
-```
+## Machine summary
 
 - **Registers:** R0–R7 (16-bit), PC, SP, FLAGS = {Z, N, C, IE}
+- **Memory:** 512 words. IVT at 0x000–0x00F, code from 0x010, handlers from 0x060, data from 0x180, stack 0x1C0–0x1FF.
 - **Instruction format:** 32 bits, `opcode(8) | rd(4) | rs(4) | imm/address(16)`
-- **Instruction set:**
+- **Instructions:**
   - NOP, HALT
   - MOVI, MOV, LOAD, STORE
   - ADD, ADDI, SUB, SUBI, CMP, CMPI
   - JMP, JZ, JNZ, CALL, RET, PUSH, POP
   - EI, DI, INT, IRET, OUT
-- **IVT:** 16 entries at 0x000–0x00F. Vectors 0–7 are the hardware IRQs; 8–15 are for `INT n`.
-- **Context save modes:**
-  - `minimal` pushes PC and FLAGS (like the 8086)
-  - `full` also pushes R0–R7
+- **Interrupt controller:** IRQ0–IRQ7, fixed priority (IRQ0 highest), mask register, fully nested mode.
+- **Context save:** `minimal` pushes PC and FLAGS; `full` also pushes R0–R7.
 
-## Project layout
+## Assembly syntax
 
-```
-main.py                 command-line program
-simulator/
-  isa.py                instruction set, instruction format, cycle costs
-  assembler.py          two-pass assembler (labels, .org, .vector, .word)
-  pic.py                interrupt controller (IRR, IMR, ISR, priority resolver)
-  cpu.py                CPU, interrupt cycle, context save/restore, cycle accounting
-  scenario.py           loads scenario JSON, integrity check
-  display.py            console output
-  experiments.py        overhead-vs-rate sweep
-  visualize.py          charts (matplotlib)
-  testcases.py          the 18 formal test cases
-programs/               assembly programs (demo, critical section, software INT, unsafe ISR, faults, workload)
-scenarios/              16 scenario files (device events, mode, masks)
-tests/                  unit tests
-docs/                   decision log, literature notes, test log
-output/                 generated charts and CSV files
+```asm
+.vector 1, kbd_isr      ; IVT[1] = address of kbd_isr
+.org 0x010              ; place following code at 0x010
+start:  MOVI R0, 0      ; comments start with ;
+        EI
+        HALT
+count:  .word 0         ; one data word
 ```
 
-## Changing an input during the demo
+## Scenarios
 
-1. **Move an interrupt in time:** open `scenarios/02_single_interrupt.json`, change `"cycle": 32` to,
-   say, `50`, and run it again.
-2. **Change priority behaviour:** in `04_nested.json`, change the timer from `"irq": 0` to `"irq": 7`.
-   IRQ7 has lower priority than IRQ5, so it can no longer pre-empt the disk ISR; it waits instead.
-3. **Mask a line:** add `"masked": [0]` to a scenario.
-4. **Change the program:** in `programs/demo.asm`, change `CMPI R1, 21` to `CMPI R1, 11`.
-   The result becomes 55.
-5. **Remove a vector:** delete the `.vector 1, kbd_isr` line. IRQ1 then becomes "unmapped".
+| File | Shows |
+|---|---|
+| `01_no_interrupts` | Baseline run |
+| `02_single_interrupt` | One keyboard interrupt, step by step |
+| `03_priority` | Two simultaneous requests; the higher priority goes first |
+| `04_nested` | Timer pre-empts the disk handler |
+| `05_pending_lower` | Lower priority waits for a running handler |
+| `06_masked` | Masked line is never serviced |
+| `07_critical_section` | Request waits through a `DI … EI` region |
+| `08_busy_system` | Periodic timer plus several devices |
+| `09_software_int` | Software interrupt `INT 8` |
+| `10`–`16` | Edge cases and invalid input: unmapped vector, non-existent IRQ, unsafe handler, repeated request, invalid opcode, stack overflow, assembler error |
+
+## Docs
+
+- `docs/DECISIONS.md`: design decisions and their trade-offs
+- `docs/LITERATURE.md`: sources and what each contributed
+- `docs/TEST_LOG.md`: hand derivations of every expected test value
