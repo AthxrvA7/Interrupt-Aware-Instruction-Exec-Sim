@@ -1,8 +1,16 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
+.pytest_cache/
+
+# Editors
+.vscode/
+.idea/
+
+# Local files not meant for the repository
+Claude outputs/
 
 # Office lock files and OS clutter
 ~$*
