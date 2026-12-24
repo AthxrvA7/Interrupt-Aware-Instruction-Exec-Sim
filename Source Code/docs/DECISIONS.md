@@ -23,8 +23,8 @@ Each entry records **what** we decided, **why**, and **what we gave up**. Source
 
 ### D1 — Language: Python 3, standard library only
 - **Why:** The guidelines value a *correct, well-tested basic implementation* over extra features.
-  Python lets us keep every module short and readable, which matters because each of us must explain
-  and modify the code in the viva. No install step means it runs on any lab PC (`python main.py ...`).
+  Python keeps every module short and readable, so the code is easy to follow, explain and modify.
+  No install step means it runs on any machine with Python (`python main.py ...`).
 - **Alternatives:** C (closer to hardware but much more code for parsing, output and charts);
   Logisim / Verilog (good for circuits but very hard to measure overhead or show a trace).
 - **Trade-off:** Python is slow, but our programs are only a few thousand cycles long, so it does not matter.
@@ -46,7 +46,7 @@ Each entry records **what** we decided, **why**, and **what we gave up**. Source
   2-cycle JNZ waits for it to finish (TC02 shows a latency of 1 cycle).
 
 ### D4 — 8259A-style controller (IRR, IMR, ISR; IRQ0 highest)
-- **Why:** The 8259A datasheet [L5] defines exactly the three registers our topic needs: requests
+- **Why:** The 8259A datasheet [L5] defines exactly the three registers the simulator needs: requests
   waiting (IRR), requests masked by software (IMR), interrupts being serviced (ISR). Its *fully nested
   mode* gives a clear priority rule: a request is forwarded only if it beats everything in service.
 - **Faithful details kept:** one IRR bit per line, so a second request before service is **lost**
@@ -77,7 +77,7 @@ Each entry records **what** we decided, **why**, and **what we gave up**. Source
 
 ### D8 — Automatic End-Of-Interrupt on IRET
 - **Why:** On a real 8259A the ISR must send an EOI command before IRET [L5]. Forgetting it is a common
-  bug but is not the focus of our topic. Pairing EOI with IRET keeps ISRs short. Recorded as a
+  bug but is not the focus of this project. Pairing EOI with IRET keeps ISRs short. Recorded as a
   simplification in the report's limitations.
 
 ### D9 — Overhead measured in simulated clock cycles
@@ -113,7 +113,7 @@ Each entry records **what** we decided, **why**, and **what we gave up**. Source
 ### D13 — Separate workload for the overhead experiment
 - **Observation:** The first version of the busy-system scenario used a 25-cycle timer. In full mode a
   timer interrupt costs 56 cycles, so the main program never finished: **interrupt livelock** [L8].
-- **Decision:** (a) busy-system demo uses a 100-cycle timer; (b) livelock is studied on purpose in the
+- **Decision:** (a) the busy-system scenario uses a 100-cycle timer; (b) livelock is studied on purpose in the
   sweep experiment; (c) the sweep uses `workload.asm` (sum 1..300, 1509 cycles) because the 109-cycle
   demo program gave step-shaped curves (too few interrupts to average).
 - **Result:** measured overhead ≈ (overhead cycles per interrupt) ÷ (timer period), and livelock starts
