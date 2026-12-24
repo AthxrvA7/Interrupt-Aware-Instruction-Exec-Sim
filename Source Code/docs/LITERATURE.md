@@ -74,7 +74,7 @@ https://users.cs.utah.edu/~regehr/papers/lctes05/
   interrupt rate in hardware or software.
 - Used in: limitations / future work (rate limiting).
 
-## How these map to our topic
+## How these map to the project
 
 | Topic phrase | Concept | Sources |
 |---|---|---|
