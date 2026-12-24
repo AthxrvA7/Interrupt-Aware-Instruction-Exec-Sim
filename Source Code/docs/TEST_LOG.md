@@ -29,7 +29,7 @@ Loop pass *k* (k = 1…20) runs from cycle 3+5(k−1) to 3+5k. Inside a pass, in
 
 ## Worked example: TC02, single keyboard interrupt (minimal mode), step by step
 
-This is the case we explain step by step in the demo.
+This is the case shown step by step in step mode.
 
 | Cycle | What happens | Why |
 |---|---|---|
@@ -95,4 +95,4 @@ The simulator trace shows exactly these cycle numbers (`python main.py run scena
 | TC18 | valid | 210 in both modes | same | PASS |
 
 ### Issue found while testing
-- The first version of the busy scenario (timer every 25 cycles) did not finish in full mode, because one interrupt costs 56 cycles, more than the period. We kept this as a finding (livelock, decision D13) and changed the demo period to 100.
+- The first version of the busy scenario (timer every 25 cycles) did not finish in full mode, because one interrupt costs 56 cycles, more than the period. We kept this as a finding (livelock, decision D13) and changed the scenario's period to 100.
